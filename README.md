@@ -1,4 +1,4 @@
-# Nifty 500 Stock Selection & Portfolio Analytics
+# Portfolio Analytics & Risk-Return System
 
 A Python-based project that screens the Nifty 500 using six price and
 fundamental rules, builds an equal-weighted 30-stock portfolio, measures its
