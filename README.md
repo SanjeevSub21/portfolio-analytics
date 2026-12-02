@@ -1,4 +1,4 @@
-# Rule-Based Equity Portfolio Construction & Backtesting
+# Nifty 500 Stock Screening & Portfolio Backtesting
 
 A Python-based project that screens the Nifty 500 using six price and
 fundamental rules, builds an equal-weighted 30-stock portfolio, measures its
