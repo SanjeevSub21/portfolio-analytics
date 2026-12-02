@@ -23,11 +23,6 @@ selection method on genuinely unseen data with a train-test split.
   Dec 2023 – Jun 2025 data and evaluated on Jul 2025 – Oct 2026 returns,
   avoiding the look-ahead bias of selecting and testing on the same period
 
-## Presentation
-The full findings are summarised in [Presentation.pdf](Presentation.pdf).
-
-<!-- To show charts here: edit this README on GitHub and drag chart images into this section. -->
-
 ## Tools Used
 - Python (pandas, numpy, yfinance, matplotlib, seaborn)
 - Jupyter Notebook
