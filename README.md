@@ -7,7 +7,7 @@ selection method on genuinely unseen data with a train-test split.
 
 ## What This Project Does
 - Pulls the Nifty 500 constituent list and daily price data (Oct 2023 – Oct 2026)
-  for all 500 stocks plus the Nifty 500 benchmark (^CRSLDX) using yfinance
+  for all 500 stocks plus the Nifty 500 benchmark using yfinance
 - Cleans the data, removing stocks with more than 5% missing prices
   (441 stocks remain)
 - Calculates annualized return, volatility, Sharpe ratio and beta for every stock,
