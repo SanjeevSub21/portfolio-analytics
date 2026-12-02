@@ -1,84 +1,97 @@
-# Portfolio Analytics & Risk-Return System
+# Nifty 500 Stock Selection & Portfolio Analytics
 
-A Python-based project that analyzes a 15-stock portfolio across 5 sectors,
-calculates risk and return metrics, applies Modern Portfolio Theory to find an
-optimal asset allocation, backtests the result on unseen data, and visualizes
-findings in an interactive Power BI dashboard.
+A Python-based project that screens the Nifty 500 using six price and
+fundamental rules, builds an equal-weighted 30-stock portfolio, measures its
+risk-adjusted performance against the Nifty 500 index, and validates the
+selection method on genuinely unseen data with a train-test split.
 
 ## What This Project Does
-- Pulls 5 years of historical price data (2021–2026) for 15 stocks across 5 sectors
-  (Banking, IT, FMCG, Auto, Pharma) plus the Nifty 50 benchmark
-- Stores and queries the data using SQLite
-- Calculates annualized return, volatility, Sharpe ratio, and beta for each stock
-- Builds a correlation matrix to understand how stocks move together
-- Runs a Monte Carlo simulation (50,000 portfolios) to find the optimal
-  risk-return allocation using Modern Portfolio Theory
-- Backtests the optimized portfolio on a genuinely unseen test period: weights
-  are trained only on 2021–2023 data and evaluated on 2024–2025 returns, avoiding
-  the data leakage that would come from optimizing and testing on overlapping data
-- Visualizes sector allocation, risk-return trade-offs, and backtest performance
-  in an interactive Power BI dashboard
+- Pulls the Nifty 500 constituent list and daily price data (Oct 2023 – Oct 2026)
+  for all 500 stocks plus the Nifty 500 benchmark (^CRSLDX) using yfinance
+- Cleans the data, removing stocks with more than 5% missing prices
+  (441 stocks remain)
+- Calculates annualized return, volatility, Sharpe ratio and beta for every stock,
+  and pulls financial ratios (profit margin, P/E, debt to equity)
+- Screens stocks with six rules: return above the median, beta ≤ 1.2,
+  Sharpe ≥ 0, profit margin ≥ 10%, P/E between 0 and 50, and debt to equity ≤ 1
+- Ranks the survivors by Sharpe ratio and holds the top 30 in equal weights
+- Compares the portfolio with the Nifty 500 on return, volatility, Sharpe,
+  Treynor, beta, Jensen's alpha and maximum drawdown
+- Builds a correlation matrix and runs a Monte Carlo simulation (50,000
+  portfolios) to place the equal-weighted portfolio on the efficient frontier
+- Validates the method on unseen data: stocks are selected using only
+  Dec 2023 – Jun 2025 data and evaluated on Jul 2025 – Oct 2026 returns,
+  avoiding the look-ahead bias of selecting and testing on the same period
 
-## Dashboard
-<img width="866" height="486" alt="image" src="https://github.com/user-attachments/assets/5290a4d5-5bbb-455f-9248-3dca778aabdf" />
-<img width="871" height="459" alt="image" src="https://github.com/user-attachments/assets/e09b961b-b34a-4ad7-b65d-6da08f971381" />
+## Presentation
+The full findings are summarised in [Presentation.pdf](Presentation.pdf).
 
+<!-- To show charts here: edit this README on GitHub and drag chart images into this section. -->
 
 ## Tools Used
 - Python (pandas, numpy, yfinance, matplotlib, seaborn)
-- SQLite (data storage and querying)
-- Power BI
-
+- Jupyter Notebook
 
 ## Key Findings
 
-**Individual stock performance**
-- M&M had the strongest individual risk-adjusted return (Sharpe ratio: 1.09),
-  followed by SBI (0.88), Sun Pharma (0.85), and Eicher Motors (0.73) — all
-  comfortably ahead of the Nifty 50 benchmark (0.55)
-- TCS (-0.10) and Hindustan Unilever (-0.23) were the weakest risk-adjusted
-  performers over the period, underperforming even a risk-free return
+**Stock selection**
+- The six rules narrowed 441 stocks to 34 (221 after return, 107 after beta,
+  107 after Sharpe, 63 after profit margin, 38 after P/E and 34 after debt);
+  the top 30 by Sharpe ratio formed the portfolio
+- The Sharpe filter removed no stocks: every stock with an above-median return
+  was already beating the 6% risk-free rate
+- Federal Bank had the strongest risk-adjusted return among the selected stocks
+  (Sharpe ratio: 1.09), followed by Karur Vysya Bank (1.08), Aegis Logistics
+  (1.01) and Oracle Financial Services (0.94)
+- Healthcare dominates the portfolio with 10 of the 30 stocks, followed by
+  financial services with 6
 
-**Market sensitivity (beta)**
-- SBI was the most market-sensitive stock (beta: 1.23) — it tends to move
-  roughly 23% more than the Nifty 50 in either direction
-- M&M, ICICI Bank, HDFC Bank, and Wipro also showed betas above 1
-- ITC was among the most defensive stocks, moving less than the market
+**Full-period performance (Dec 2023 – Oct 2026)**
+- ₹1,00,000 in the portfolio grew to **₹2,04,235**, versus **₹1,20,617** in
+  the Nifty 500
+- Annual return of 26.39% versus 7.68%, with only slightly higher volatility
+  (15.28% versus 14.58%)
+- Sharpe ratio of 1.33 versus 0.12, Treynor ratio of 0.23 versus 0.02, and a
+  Jensen's alpha of 18.9% a year
+- Beta of 0.90 and a smaller maximum drawdown (−15.77% versus −18.84%), so the
+  portfolio was less sensitive to the market and fell less in its worst period
 
 **Diversification and correlation**
-- The three IT stocks (TCS, Infosys, Wipro) showed the highest correlation in
-  the portfolio (~0.70), indicating limited diversification benefit from
-  holding all three together
-- An equal-weighted baseline portfolio (1/15 each) returned 15.39% annually;
-  diversification alone meaningfully reduced risk versus holding the stocks
-  independently
+- Most stock pairs had low correlations of 0.1–0.3; the highest (~0.5) were
+  within the same sector, such as Lupin and Sun Pharma, SBI and Federal Bank,
+  and Bajaj Auto and Hero MotoCorp
+- The portfolio's volatility (15.28%) was lower than that of every one of the
+  30 stocks individually (about 19% to 52%), showing the benefit of
+  diversification
 
-**Portfolio optimization**
-- A Monte Carlo simulation of 50,000 portfolios identified an optimal (max
-  Sharpe) allocation concentrated in M&M, Sun Pharma, and Eicher Motors, with
-  a projected return of 26.13% at 16.35% risk (Sharpe ratio: 1.23)
+**Efficient frontier**
+- Among 50,000 simulated weightings, the max Sharpe portfolio reached about
+  33% return at 17% risk and the minimum-risk portfolio about 23% at 14% risk
+- The equal-weighted portfolio (26.39% at 15.28% risk) sits between the two
 
-**Backtest result (the key validation step)**
-- To avoid data leakage, portfolio weights were re-optimized using only
-  2021–2023 data, then tested on a genuinely unseen 2024–2025 period
-- Result: the optimized portfolio returned **24.63%** cumulatively over the
-  test period, versus the Nifty 50 benchmark's **20.24%** — a modest but
-  genuine **+4.39 percentage point** outperformance on out-of-sample data
-- This is a more credible and defensible result than a naive backtest, which
-  would have shown a much larger (and misleading) outperformance had the
-  optimization been allowed to "see" the test period in advance
+**Train-test result (the key validation step)**
+- To avoid look-ahead bias, stocks were re-selected with the same six rules
+  using only Dec 2023 – Jun 2025 data (26 stocks passed), then tested on a
+  genuinely unseen Jul 2025 – Oct 2026 period
+- The market fell in the test period. The portfolio returned **−2.6%** a year
+  versus **−5.7%** for the Nifty 500 (Sharpe ratio −0.60 versus −0.88): a
+  modest but genuine outperformance of about **3 percentage points** a year
+- The full-period alpha of 18.9% shrank sharply on unseen data, showing that
+  most of the original outperformance came from look-ahead bias; the
+  train-test result is the more credible measure of the method
 
 ## Limitations
-- The full-period optimization (used for the general portfolio theory analysis,
-  separate from the backtest) still includes a small allocation to the
-  benchmark itself as an investable asset — a minor methodological
-  simplification that does not affect the backtest, which correctly excludes it
-- Backtest does not account for transaction costs, taxes, or portfolio
-  rebalancing over time
-- The test period covers 2 years, which is a reasonable but still limited
+- Financial ratios come from Yahoo Finance as current values, not historical
+  ones, so the train-test check is fully fair on prices but not on fundamentals
+- The constituent list is today's Nifty 500 (from Wikipedia), which excludes
+  companies that left the index during the period (survivorship bias)
+- Does not account for transaction costs, taxes, or the cost of daily
+  rebalancing to equal weights
+- The test period covers 16 months in a falling market, which is a limited
   window for judging long-term robustness
-- Optimization assumes historical returns and correlations are a reasonable
-  guide to near-term future performance, which does not always hold in practice
+- The 6% risk-free rate is a constant assumption
+- Past performance does not guarantee future returns
+
 
 ## Author
 Sanjeev Subramaniam — MSc Business Analytics, MAHE Manipal
